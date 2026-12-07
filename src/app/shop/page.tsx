@@ -77,10 +77,10 @@ export default function ShopPage() {
 
                 <div className="mt-4 flex items-baseline gap-3">
                   <span className="font-extrabold text-[24px] text-[#1d4935]">
-                    {formatPKR(PRODUCT.advanceUnitPrice)}
+                    {formatPKR(PRODUCT.singleCratePrice)}
                   </span>
                   <span className="text-[14px] text-[#777b68]">
-                    Advance &middot; COD {formatPKR(PRODUCT.codUnitPrice)}
+                    1 Crate &middot; 2 Crates {formatPKR(PRODUCT.bundleTwoCratePrice)}
                   </span>
                 </div>
               </div>

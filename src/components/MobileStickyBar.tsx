@@ -3,12 +3,10 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { calculateCratePricing, formatPKR } from "@/data/product";
+import { PRODUCT, formatPKR } from "@/data/product";
 
 export default function MobileStickyBar() {
   const { crates, addCrateFast, openDrawer } = useCart();
-
-  const pricing = calculateCratePricing(1);
 
   const handleCheckout = () => {
     if (crates === 0) {
@@ -26,16 +24,9 @@ export default function MobileStickyBar() {
             Citrus Wood 10kg Crate
           </p>
           <p className="text-[12px] font-semibold text-[#777b68]">
-            Exclusively 10 kg Petti
+            1 Crate {formatPKR(PRODUCT.singleCratePrice)} &middot;{" "}
+            <strong className="text-[#1d4935]">2 for {formatPKR(PRODUCT.bundleTwoCratePrice)}</strong>
           </p>
-          <div className="flex items-center gap-2.5 mt-0.5 text-[12px]">
-            <span className="text-[#5c6252]">
-              COD <strong>{formatPKR(pricing.codTotal)}</strong>
-            </span>
-            <span className="text-[#1d4935] font-bold">
-              Advance {formatPKR(pricing.advanceTotal)}
-            </span>
-          </div>
         </div>
 
         <button

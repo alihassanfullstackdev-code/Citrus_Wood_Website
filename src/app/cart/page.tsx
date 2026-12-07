@@ -74,7 +74,7 @@ export default function CartPage() {
                 onClick={() => addCrates(1)}
                 className="w-full sm:w-auto px-7 py-3.5 rounded-[8px] bg-[#FF6900] hover:bg-[#E95F00] text-white font-urbanist font-bold text-[16px] uppercase tracking-wider cursor-pointer transition-colors"
               >
-                Add 1 Crate (10 kg) &mdash; {formatPKR(PRODUCT.advanceUnitPrice)}
+                Add 1 Crate (10 kg) &mdash; {formatPKR(PRODUCT.singleCratePrice)}
               </button>
               <Link
                 href="/"

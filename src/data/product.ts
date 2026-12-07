@@ -3,12 +3,13 @@ export const PRODUCT = {
   slug: "citrus-wood-10kg-kinnow-crate",
   name: "Signature 10kg Sargodha Kinnow Crate",
   shortName: "Citrus Wood 10kg Kinnow Crate",
-  subtitle: "Exclusively 10kg Petti / Crate — Hand-Picked, Washed & Polished Sargodha Kinnow",
+  subtitle: "Exclusively 10kg Crate — Natural & Fresh Sargodha Kinnow (Premium Organic Harvest)",
   description:
-    "At Citrus Wood, we do one thing and do it to perfection: our signature 10 kg Sargodha Kinnow Crate. Every crate holds a guaranteed 10 kg gross weight of uniformly graded, hygienically washed, and naturally polished 48/54 export-grade Kinnows — never mixed with lower grades and never packed in oversized or under-filled boxes.",
+    "At Citrus Wood, we specialize exclusively in our signature 10 kg Sargodha Kinnow Crate. Every carton holds a guaranteed 10 kg weight of uniformly graded, hygienically washed, and naturally polished 48/54 export-grade Kinnows. Order 1 Crate for Rs 4,200 or grab 2 Crates for Rs 8,000 (Save Rs 400).",
   crateWeightKg: 10,
-  advanceUnitPrice: 3400,
-  codUnitPrice: 4500,
+  singleCratePrice: 4200,
+  bundleTwoCratePrice: 8000,
+  bulkUnitPrice: 4000, // 2 or more crates = Rs 4,000 per crate (2 crates = Rs 8,000)
   rating: 5,
   reviewCount: 418,
   specs: [
@@ -19,45 +20,50 @@ export const PRODUCT = {
   images: [
     {
       src: "/images/product-box-1.jpg",
-      alt: "Citrus Wood 10kg Sargodha Kinnow Crate — Front Open View",
+      alt: "Citrus Wood 10kg Natural & Fresh Kinnow Box — Official Packaging",
     },
     {
       src: "/images/product-box-2.jpg",
-      alt: "Citrus Wood 10kg Kinnow Crate with Fresh Halved Juicy Kinnow",
+      alt: "Citrus Wood 10kg Kinnow Box — Open Orchard Angle",
     },
     {
       src: "/images/product-box-3.jpg",
-      alt: "Citrus Wood 10kg Kinnow Crate — Elevated Orchard View",
-    },
-    {
-      src: "/images/compare-citruswood.jpg",
-      alt: "Citrus Wood Polished Export-Grade 10kg Kinnow Crate",
+      alt: "Citrus Wood 10kg Kinnow Boxes — Side & Front Stacked View",
     },
     {
       src: "/images/hero-bg.jpg",
       alt: "Citrus Wood Sargodha Orchard Harvest 10kg Crates",
+    },
+    {
+      src: "/images/bottom-cta.jpg",
+      alt: "Citrus Wood 10kg Premium Organic Harvest Kinnow Box",
     },
   ],
 };
 
 export function calculateCratePricing(crates: number) {
   const safeCrates = Math.max(1, Math.floor(crates));
-  const advancePerCrate = PRODUCT.advanceUnitPrice;
-  const codPerCrate = PRODUCT.codUnitPrice;
-  const advanceTotal = advancePerCrate * safeCrates;
-  const codTotal = codPerCrate * safeCrates;
-  const advanceSavings = codTotal - advanceTotal;
-  const discountPercent = Math.round((advanceSavings / codTotal) * 100);
+  const regularTotal = PRODUCT.singleCratePrice * safeCrates;
+  // 1 Crate = Rs 4,200 | 2 Crates = Rs 8,000 (Rs 4,000/crate for 2+ crates)
+  const unitPrice =
+    safeCrates >= 2 ? PRODUCT.bulkUnitPrice : PRODUCT.singleCratePrice;
+  const total = unitPrice * safeCrates;
+  const bundleSavings = regularTotal - total;
 
   return {
     crates: safeCrates,
     weightKg: safeCrates * PRODUCT.crateWeightKg,
-    advancePerCrate,
-    codPerCrate,
-    advanceTotal,
-    codTotal,
-    advanceSavings,
-    discountPercent,
+    unitPrice,
+    regularTotal,
+    total,
+    bundleSavings,
+    // Keep backwards-compatible keys cleanly aligned with unified pricing
+    advancePerCrate: unitPrice,
+    codPerCrate: unitPrice,
+    advanceTotal: total,
+    codTotal: total,
+    advanceSavings: bundleSavings,
+    discountPercent: regularTotal > 0 ? Math.round((bundleSavings / regularTotal) * 100) : 0,
   };
 }
 
@@ -99,8 +105,8 @@ export const PROCESS_STEPS = [
   {
     step: 6,
     title: "10kg Crate Packing",
-    story: "Packed exclusively in our signature 10kg protective matte-black crate.",
-    image: "/images/step-4-packing.jpg",
+    story: "Packed exclusively in our signature 10kg green Citrus Wood protective carton.",
+    image: "/images/product-box-1.jpg",
   },
   {
     step: 7,
@@ -121,19 +127,19 @@ export const CUSTOMER_REVIEWS = [
     name: "Hamza Tariq",
     city: "Lahore",
     initials: "HT",
-    text: "Ordered a 10kg Citrus Wood Kinnow crate for my family in DHA Lahore. Every single Kinnow was spotless, shiny, and bursting with sweet Sargodha juice — zero bruised pieces!",
+    text: "Ordered two 10kg Citrus Wood Kinnow crates for Rs 8,000 for my family in DHA Lahore. Every single Kinnow was spotless, shiny, and bursting with sweet Sargodha juice!",
   },
   {
     name: "Ayesha Siddiqui",
     city: "Islamabad",
     initials: "AS",
-    text: "The signature 10kg crate looks so refined that we sent it as corporate winter gifts to our clients. Everyone asked where we ordered these Kinnows from.",
+    text: "The forest-green 10kg box looks so premium that we sent crates as corporate winter gifts to our clients. Everyone asked where we ordered these Kinnows from.",
   },
   {
     name: "Usman Farooq",
     city: "Karachi",
     initials: "UF",
-    text: "Honestly skeptical about ordering Kinnow all the way to Karachi, but the 10kg crate arrived fresh and intact within 48 hours. Advance payment discount made it even better.",
+    text: "Honestly skeptical about ordering Kinnow all the way to Karachi, but the 10kg crate arrived fresh and intact within 48 hours. Zero bruised pieces!",
   },
   {
     name: "Sanaullah Khan",
@@ -145,24 +151,32 @@ export const CUSTOMER_REVIEWS = [
     name: "Zainab Malik",
     city: "Faisalabad",
     initials: "ZM",
-    text: "Love that they specialize strictly in 10kg Kinnow crates — you can tell the quality control is razor-focused. My parents loved every single piece in the box.",
+    text: "Love that they specialize strictly in 10kg Kinnow crates — you can tell the quality control is razor-focused. The 2-crate bundle deal for Rs 8,000 is unbeatable.",
   },
   {
     name: "Bilal Ahmed",
     city: "Multan",
     initials: "BA",
-    text: "Fast WhatsApp support, smooth JazzCash advance checkout, and the exact 10kg farm-fresh crate promised. Best polished Sargodha Kinnow I have tasted in years.",
+    text: "Fast WhatsApp support on 0304 6113923, smooth checkout, and the exact 10kg farm-fresh crate promised. Best polished Sargodha Kinnow I have tasted in years.",
   },
 ];
+
+export const SOCIAL_LINKS = {
+  facebookPage: "https://www.facebook.com/share/1QstVWdqss/",
+  facebookProfile: "https://www.facebook.com/share/1Dn7y3BSMq/",
+  instagram: "https://www.instagram.com/citruswood__?hvrq=cjJ2aWk5NWx0bnRs",
+  tiktok: "https://www.tiktok.com/@citrus.wood?_r=1&_t=ZS-9C2BV7Nk9ll",
+};
 
 export const CONTACT_INFO = {
   brand: "Citrus Wood",
   tagline: "Exclusively 10kg Sargodha Kinnow Crates",
-  phoneDisplay: "03396159800",
-  phoneHref: "tel:+923396159800",
-  whatsappNumber: "923396159800",
+  phoneDisplay: "0304 6113923",
+  phoneRaw: "03046113923",
+  phoneHref: "tel:+923046113923",
+  whatsappNumber: "923046113923",
   whatsappHref:
-    "https://wa.me/923396159800?text=Assalam%20o%20Alaikum%20Citrus%20Wood!%20I%20want%20to%20order%20your%2010kg%20Kinnow%20Crate.",
+    "https://wa.me/923046113923?text=Assalam%20o%20Alaikum%20Citrus%20Wood!%20I%20want%20to%20order%20your%2010kg%20Kinnow%20Crate.",
   email: "orders@citruswood.pk",
   location: "Bhalwal & Sargodha Orchards, Punjab, Pakistan",
 };

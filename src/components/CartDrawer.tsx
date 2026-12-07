@@ -87,7 +87,7 @@ export default function CartDrawer() {
                 onClick={() => addCrates(1)}
                 className="mt-6 px-6 py-3 rounded-full bg-[#1d4935] hover:bg-[#f28a32] text-[#fffaf0] font-bold text-[14px] uppercase tracking-wider transition-colors cursor-pointer"
               >
-                Add 10kg Crate &mdash; {formatPKR(PRODUCT.advanceUnitPrice)}
+                Add 10kg Crate &mdash; {formatPKR(PRODUCT.singleCratePrice)}
               </button>
             </div>
           ) : (
@@ -146,22 +146,25 @@ export default function CartDrawer() {
                 </div>
               </div>
 
-              {/* Instant Advance vs COD Summary */}
+              {/* Instant Bundle Summary */}
               <div className="rounded-[12px] bg-[#eef5e4] border border-[#a5c589] p-4 space-y-1.5 text-[14px]">
                 <div className="flex justify-between">
-                  <span className="text-[#4a5c44]">Advance Payment Total</span>
-                  <strong className="text-[#1d4935] text-[17px]">
-                    {formatPKR(pricing.advanceTotal)}
+                  <span className="text-[#4a5c44]">
+                    Total ({crates} &times; 10kg Crate)
+                  </span>
+                  <strong className="text-[#1d4935] text-[18px]">
+                    {formatPKR(pricing.total)}
                   </strong>
                 </div>
-                <div className="flex justify-between text-[13px] text-[#556b4d]">
-                  <span>Cash on Delivery (COD)</span>
-                  <span className="font-semibold">{formatPKR(pricing.codTotal)}</span>
-                </div>
-                <p className="text-[12px] font-bold text-[#1d4935] pt-1">
-                  You save {formatPKR(pricing.advanceSavings)} (~{pricing.discountPercent}% OFF)
-                  with Bank / JazzCash / Easypaisa!
-                </p>
+                {pricing.bundleSavings > 0 ? (
+                  <p className="text-[12.5px] font-bold text-[#1d4935] pt-0.5">
+                    2+ Crates Deal Applied! You save {formatPKR(pricing.bundleSavings)} (Rs 4,000 / crate).
+                  </p>
+                ) : (
+                  <p className="text-[12.5px] font-semibold text-[#556b4d] pt-0.5">
+                    Tip: Add 1 more crate to get 2 crates for <strong>Rs 8,000</strong> (Save Rs 400)!
+                  </p>
+                )}
               </div>
             </div>
           )}

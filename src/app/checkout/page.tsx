@@ -39,54 +39,54 @@ const PAYMENT_OPTIONS: {
   {
     id: "bank",
     label: "Bank Transfer (Askari / Meezan)",
-    badge: "Advance Price",
+    badge: "Instant Confirm",
     isAdvance: true,
     bankLabel: "Askari Bank",
     accountTitle: "Citrus Wood Orchards",
     accountNumber: "00780390000088",
     instructions:
-      "Transfer the Advance total to the account below and attach your payment screenshot or share it on WhatsApp for priority same-day Sargodha dispatch.",
+      "Transfer the total to the account below and share your payment screenshot on WhatsApp (0304 6113923) for priority same-day Sargodha dispatch.",
   },
   {
     id: "easypaisa",
     label: "Easypaisa",
-    badge: "Advance Price",
+    badge: "Mobile Wallet",
     isAdvance: true,
     bankLabel: "Easypaisa Mobile Account",
     accountTitle: "Citrus Wood PK",
-    accountNumber: "03200099019",
+    accountNumber: "03046113923",
     instructions:
-      "Send the Advance total via Easypaisa and upload your transaction screenshot below.",
+      "Send the total via Easypaisa to 0304 6113923 and upload your transaction screenshot below.",
   },
   {
     id: "jazzcash",
     label: "JazzCash",
-    badge: "Advance Price",
+    badge: "Mobile Wallet",
     isAdvance: true,
     bankLabel: "JazzCash Mobile Account",
     accountTitle: "Citrus Wood PK",
-    accountNumber: "03200099019",
+    accountNumber: "03046113923",
     instructions:
-      "Send the Advance total via JazzCash and upload your transaction screenshot below.",
+      "Send the total via JazzCash to 0304 6113923 and upload your transaction screenshot below.",
   },
   {
     id: "sadapay",
     label: "SadaPay",
-    badge: "Advance Price",
+    badge: "Mobile Wallet",
     isAdvance: true,
     bankLabel: "SadaPay",
     accountTitle: "Citrus Wood PK",
-    accountNumber: "03200099019",
+    accountNumber: "03046113923",
     instructions:
-      "Send the Advance total via SadaPay and upload your transfer receipt below.",
+      "Send the total via SadaPay to 0304 6113923 and upload your transfer receipt below.",
   },
   {
     id: "cod",
     label: "Cash on Delivery (COD)",
-    badge: "Standard COD Rate",
+    badge: "Pay at Doorstep",
     isAdvance: false,
     instructions:
-      "Pay in cash at your doorstep when your 10kg Citrus Wood Kinnow crate arrives. Standard COD rate applies.",
+      "Pay in cash at your doorstep when your 10kg Citrus Wood Kinnow crate arrives. 1 Crate Rs 4,200 • 2 Crates Rs 8,000.",
   },
 ];
 

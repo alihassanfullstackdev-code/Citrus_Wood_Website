@@ -24,12 +24,13 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
 
   const [activeSlide, setActiveSlide] = useState(0);
   const [isGalleryPaused, setIsGalleryPaused] = useState(false);
+  const [selectedCrates, setSelectedCrates] = useState<1 | 2>(1);
   const [justAdded, setJustAdded] = useState(false);
 
-  // Strictly 1 single 10kg Crate / Petti at a time
-  const pricing = calculateCratePricing(1);
+  const pricing = calculateCratePricing(selectedCrates);
+  const singlePricing = calculateCratePricing(1);
+  const doublePricing = calculateCratePricing(2);
 
-  // Smooth auto-sliding gallery
   useEffect(() => {
     if (isGalleryPaused) return;
     const interval = setInterval(() => {
@@ -47,7 +48,7 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
   };
 
   const handleAddToCart = () => {
-    addCrateFast(1);
+    addCrateFast(selectedCrates);
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1200);
   };
@@ -65,7 +66,7 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
             onMouseEnter={() => setIsGalleryPaused(true)}
             onMouseLeave={() => setIsGalleryPaused(false)}
           >
-            <div className="relative w-full aspect-[4/4.2] sm:aspect-[4/3.8] lg:h-[540px] lg:aspect-auto rounded-[18px] overflow-hidden bg-[#183b2b] shadow-md">
+            <div className="relative w-full aspect-[4/4.2] sm:aspect-[4/3.8] lg:h-[540px] lg:aspect-auto rounded-[18px] overflow-hidden bg-[#ebe6da] shadow-md border border-[#d6d2c2]">
               <img
                 src={PRODUCT.images[activeSlide].src}
                 alt={PRODUCT.images[activeSlide].alt}
@@ -74,7 +75,7 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
 
               {/* 10kg Only Badge */}
               <div className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-[#1d4935]/95 backdrop-blur-sm border border-[#c8dc83]/60 text-[#fffaf0] text-[11px] font-bold tracking-[0.14em] uppercase">
-                Exclusively 10 KG Petti
+                Exclusively 10 KG Crate
               </div>
 
               {/* Prev / Next Arrows */}
@@ -119,7 +120,7 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
                   type="button"
                   onClick={() => setActiveSlide(index)}
                   aria-label={`View slide ${index + 1}`}
-                  className={`relative aspect-square rounded-[10px] overflow-hidden border-2 transition-all cursor-pointer ${
+                  className={`relative aspect-square rounded-[10px] overflow-hidden border-2 transition-all cursor-pointer bg-[#ebe6da] ${
                     activeSlide === index
                       ? "border-[#f28a32] ring-2 ring-[#f28a32]/30"
                       : "border-transparent opacity-75 hover:opacity-100"
@@ -135,11 +136,11 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
             </div>
           </div>
 
-          {/* Right Column: Single 10kg Crate Buy Box */}
+          {/* Right Column: 10kg Crate Buy Box (Rs 4,200 / 2 Crates for Rs 8,000) */}
           <div className="lg:col-span-7 flex flex-col">
             <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#758064] mb-2">
               <span className="w-2 h-2 rounded-full bg-[#f28a32]" />
-              ONE CRATE &middot; ZERO COMPROMISE
+              NATURAL &amp; FRESH KINNOW &middot; 10 KG CRATE ONLY
             </p>
 
             <h2 className="font-display font-bold text-[36px] sm:text-[46px] lg:text-[54px] leading-[1.06] tracking-[-0.03em] text-[#183b2b]">
@@ -152,10 +153,7 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
             <div className="flex items-center gap-2 mt-3.5">
               <div className="flex items-center gap-1" aria-label="5 out of 5 stars">
                 {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className="w-5 h-5 fill-[#f28a32] text-[#f28a32]"
-                  />
+                  <Star key={i} className="w-5 h-5 fill-[#f28a32] text-[#f28a32]" />
                 ))}
               </div>
               <span className="text-[14px] font-medium text-[#777b68]">
@@ -169,7 +167,7 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
               </p>
             )}
 
-            {/* 3 Spec Pills — 4/4/4 (grid-cols-3) in one row on mobile (icons only on mobile, full on sm+) */}
+            {/* 3 Spec Pills — 4/4/4 in one row on mobile (icons only on mobile, full on sm+) */}
             <div className="grid grid-cols-3 gap-2 sm:gap-3 mt-5">
               <div
                 title="Packaging: 10 Kg Crate Only"
@@ -223,86 +221,97 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
               </div>
             </div>
 
-            {/* Single Signature 10kg Crate Card (ONLY 10kg Petti — NO 20kg/40kg/100kg) */}
-            <div className="mt-5 rounded-[14px] bg-[#fffaf0] border-2 border-[#f28a32] p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
-              <div className="flex items-center gap-4">
-                <div className="w-20 h-16 rounded-[10px] overflow-hidden bg-[#183b2b] shrink-0">
-                  <img
-                    src="/images/product-box-1.jpg"
-                    alt="10kg Citrus Wood Kinnow Crate"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#1d4935] bg-[#c8dc83]/50 px-2.5 py-0.5 rounded-full">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    Sirf 10kg Crate Hi Hota Hai
-                  </span>
-                  <h3 className="mt-1 font-display font-bold text-[21px] text-[#183b2b]">
-                    1 Signature Crate &middot; 10 kg Gross Weight
-                  </h3>
-                  <p className="text-[13px] text-[#777b68]">
-                    We craft only our 10kg Sargodha Kinnow petti — never oversized, always peak freshness.
-                  </p>
-                </div>
+            {/* Official 10kg Crate Info Banner */}
+            <div className="mt-5 rounded-[14px] bg-[#fffaf0] border border-[#d6d2c2] p-4 flex items-center gap-4">
+              <div className="w-20 h-16 rounded-[10px] overflow-hidden bg-[#ebe6da] shrink-0 border border-[#d6d2c2]">
+                <img
+                  src="/images/product-box-1.jpg"
+                  alt="Citrus Wood 10kg Green Box"
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <div className="sm:text-right shrink-0">
-                <p className="text-[11px] uppercase tracking-wider font-bold text-[#777b68]">
-                  Advance Rate
-                </p>
-                <p className="text-[26px] font-extrabold text-[#1d4935] leading-tight">
-                  {formatPKR(pricing.advanceTotal)}
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#1d4935] bg-[#c8dc83]/50 px-2.5 py-0.5 rounded-full">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  Sirf 10kg Crate Hi Hota Hai
+                </span>
+                <p className="mt-1 text-[13.5px] text-[#555b4b]">
+                  Premium Organic Harvest &bull; Weight: <strong>10 Kg per Crate</strong>. Buy 2 crates together and save <strong>Rs 400</strong>!
                 </p>
               </div>
             </div>
 
-            {/* Dynamic COD vs Advance Payment Comparison Box */}
+            {/* 1 Crate (Rs 4,200) vs 2 Crates Deal (Rs 8,000) — 6/6 side-by-side even on mobile */}
             <div className="mt-5 rounded-[14px] bg-[#f0ecdf] p-4 sm:p-5 border border-[#d6d2c2]">
               <p className="text-[14px] font-bold text-[#183b2b] mb-3">
-                1 Crate &middot; 10 kg Sargodha Kinnow
+                Choose Your 10kg Crate Deal
               </p>
 
               <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
-                {/* Cash on Delivery Card */}
-                <div className="rounded-[10px] bg-[#fffaf0] border border-[#d6d2c2] p-3 sm:p-4 flex flex-col justify-between">
+                {/* 1 Crate = Rs 4,200 */}
+                <button
+                  type="button"
+                  onClick={() => setSelectedCrates(1)}
+                  className={`text-left rounded-[12px] p-3.5 sm:p-4 flex flex-col justify-between transition-all cursor-pointer ${
+                    selectedCrates === 1
+                      ? "bg-[#fffaf0] border-2 border-[#f28a32] shadow-sm"
+                      : "bg-[#fffaf0]/80 border border-[#d6d2c2] hover:border-[#f28a32]/60"
+                  }`}
+                >
                   <div>
                     <p className="text-[13px] sm:text-[15px] font-bold text-[#183b2b] leading-tight">
-                      Cash on Delivery
+                      1 Crate (10 kg)
                     </p>
-                    <p className="text-[11px] sm:text-[12px] text-[#777b68] mt-0.5 leading-snug">
-                      Standard 10kg COD
-                    </p>
-                  </div>
-                  <p className="text-[20px] sm:text-[26px] font-extrabold text-[#183b2b] mt-2">
-                    {formatPKR(pricing.codTotal)}
-                  </p>
-                </div>
-
-                {/* Advance Payment Card */}
-                <div className="rounded-[10px] bg-[#eef5e4] border border-[#a5c589] p-3 sm:p-4 flex flex-col justify-between">
-                  <div>
-                    <p className="text-[13px] sm:text-[15px] font-bold text-[#1d4935] leading-tight">
-                      Advance Payment
-                    </p>
-                    <p className="text-[11px] sm:text-[12px] text-[#556b4d] mt-0.5 leading-snug">
-                      Bank / JazzCash / Easypaisa
+                    <p className="text-[11px] sm:text-[12px] text-[#777b68] mt-0.5">
+                      Single 10kg Kinnow Box
                     </p>
                   </div>
-                  <div>
-                    <p className="text-[20px] sm:text-[26px] font-extrabold text-[#1d4935] mt-2">
-                      {formatPKR(pricing.advanceTotal)}
+                  <div className="mt-2.5">
+                    <p className="text-[22px] sm:text-[28px] font-extrabold text-[#183b2b]">
+                      {formatPKR(singlePricing.total)}
                     </p>
-                    <span className="inline-block mt-1 px-2 sm:px-2.5 py-0.5 rounded-full bg-[#c8dc83] text-[#183b2b] text-[9.5px] sm:text-[11px] font-extrabold tracking-wide uppercase">
-                      SAVE {formatPKR(pricing.advanceSavings)} &middot; ~
-                      {pricing.discountPercent}% OFF
+                    <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-[#f0ecdf] text-[#555b4b] text-[10px] sm:text-[11px] font-bold uppercase">
+                      Standard 10kg Rate
                     </span>
                   </div>
-                </div>
+                </button>
+
+                {/* 2 Crates = Rs 8,000 (Save Rs 400!) */}
+                <button
+                  type="button"
+                  onClick={() => setSelectedCrates(2)}
+                  className={`text-left rounded-[12px] p-3.5 sm:p-4 flex flex-col justify-between transition-all cursor-pointer ${
+                    selectedCrates === 2
+                      ? "bg-[#eef5e4] border-2 border-[#1d4935] shadow-sm"
+                      : "bg-[#eef5e4]/80 border border-[#a5c589] hover:border-[#1d4935]"
+                  }`}
+                >
+                  <div>
+                    <p className="text-[13px] sm:text-[15px] font-bold text-[#1d4935] leading-tight">
+                      2 Crates (2 &times; 10 kg)
+                    </p>
+                    <p className="text-[11px] sm:text-[12px] text-[#556b4d] mt-0.5">
+                      Rs 4,000 / crate &bull; Family Pack
+                    </p>
+                  </div>
+                  <div className="mt-2.5">
+                    <div className="flex items-baseline gap-2">
+                      <p className="text-[22px] sm:text-[28px] font-extrabold text-[#1d4935]">
+                        {formatPKR(doublePricing.total)}
+                      </p>
+                      <span className="text-[12px] sm:text-[14px] line-through text-[#777b68]">
+                        {formatPKR(doublePricing.regularTotal)}
+                      </span>
+                    </div>
+                    <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-[#c8dc83] text-[#183b2b] text-[10px] sm:text-[11px] font-extrabold tracking-wide uppercase">
+                      SAVE {formatPKR(doublePricing.bundleSavings)}!
+                    </span>
+                  </div>
+                </button>
               </div>
 
               <p className="mt-3 text-[13px] font-semibold text-[#183b2b]/85 leading-snug">
-                Advance price applies automatically at checkout when you choose Bank
-                Transfer, JazzCash, Easypaisa or SadaPay.
+                Same price for Bank Transfer, JazzCash, Easypaisa, SadaPay &amp; Cash on Delivery. Free delivery across Pakistan!
               </p>
             </div>
 
@@ -324,7 +333,8 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
               ) : (
                 <>
                   <ShoppingCart className="w-5 h-5" />
-                  ADD 10KG CRATE TO CART &mdash; {formatPKR(pricing.advanceTotal)}
+                  ADD {selectedCrates === 1 ? "1 CRATE (10 KG)" : "2 CRATES (20 KG)"} &mdash;{" "}
+                  {formatPKR(pricing.total)}
                 </>
               )}
             </button>
