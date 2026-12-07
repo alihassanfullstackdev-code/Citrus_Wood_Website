@@ -44,11 +44,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<CartState>;
+        const code = typeof parsed.couponCode === "string" ? parsed.couponCode.trim().toUpperCase() : null;
+        const validCodes = new Set(["CITRUS10", "KINNOW5", "SARGODHA"]);
+        const safeCode = code && validCodes.has(code) ? code : null;
         setState({
           crates: typeof parsed.crates === "number" && parsed.crates >= 0 ? parsed.crates : 0,
-          couponCode: typeof parsed.couponCode === "string" ? parsed.couponCode : null,
-          couponDiscountPercent:
-            typeof parsed.couponDiscountPercent === "number" ? parsed.couponDiscountPercent : 0,
+          couponCode: safeCode,
+          couponDiscountPercent: safeCode ? 5 : 0,
         });
       }
     } catch {

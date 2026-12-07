@@ -99,6 +99,8 @@ export default function CheckoutPage() {
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId>("bank");
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [receiptName, setReceiptName] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [orderPlaced, setOrderPlaced] = useState<{
     orderId: string;
     total: number;
@@ -136,71 +138,55 @@ export default function CheckoutPage() {
     setTimeout(() => setCopiedField(null), 1800);
   };
 
-  const handlePlaceOrder = (e: React.FormEvent) => {
+  const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
-    const orderId = `CW-${Math.floor(100000 + Math.random() * 900000)}`;
-    const customerName = `${form.firstName} ${form.lastName}`.trim() || "Valued Customer";
-    const fullAddress = [
-      form.street,
-      form.apartment,
-      form.city,
-      form.province,
-      form.postcode ? `(${form.postcode})` : "",
-    ]
-      .filter(Boolean)
-      .join(", ");
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    setSubmitError(null);
 
-    const lines = [
-      `🍊 *NEW ORDER — CITRUS WOOD (10KG KINNOW CRATE)*`,
-      `────────────────────`,
-      `*Order ID:* ${orderId}`,
-      `*Product:* Citrus Wood 10kg Sargodha Kinnow Crate`,
-      `*Quantity:* ${activeCrates} ${activeCrates === 1 ? "Crate" : "Crates"} (${activeCrates * 10} kg)`,
-      `*Payment Method:* ${selectedPayment.label}`,
-      couponCode ? `*Coupon Applied:* ${couponCode} (${couponDiscountPercent}% OFF)` : "",
-      `*Total Payable:* ${formatPKR(finalTotal)}`,
-      selectedPayment.isAdvance
-        ? `*Payment Receipt:* ${
-            receiptName
-              ? `Uploaded (${receiptName}) — sharing screenshot below`
-              : "Sharing payment screenshot below for confirmation"
-          }`
-        : `*Payment Status:* Cash on Delivery`,
-      `────────────────────`,
-      `*CUSTOMER DETAILS*`,
-      `*Name:* ${customerName}`,
-      `*Phone / WhatsApp:* ${form.phone}`,
-      `*Email:* ${form.email}`,
-      `*Address:* ${fullAddress}`,
-      form.notes ? `*Notes:* ${form.notes}` : "",
-      `────────────────────`,
-      selectedPayment.isAdvance
-        ? `Please verify my payment & confirm dispatch. JazakAllah!`
-        : `Please confirm my COD order for dispatch. JazakAllah!`,
-    ].filter(Boolean);
+    try {
+      // Recalculate totals, validate coupon & build WhatsApp message strictly on the server
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          crates: activeCrates,
+          paymentMethod,
+          couponCode,
+          receiptName,
+          customer: form,
+        }),
+      });
 
-    const whatsappText = lines.join("\n");
-    const whatsappUrl = `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${encodeURIComponent(
-      whatsappText
-    )}`;
+      const data = await res.json();
+      if (!res.ok || !data.ok || !data.order) {
+        setSubmitError(data.error || "Could not verify order. Please try again.");
+        setIsSubmitting(false);
+        return;
+      }
 
-    // Open owner's WhatsApp immediately with all order & client details pre-filled
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      const verified = data.order;
+      window.open(verified.whatsappUrl, "_blank", "noopener,noreferrer");
 
-    setOrderPlaced({
-      orderId,
-      total: finalTotal,
-      crates: activeCrates,
-      method: selectedPayment.label,
-      isAdvance: selectedPayment.isAdvance,
-      customerName,
-      phone: form.phone,
-      address: fullAddress,
-      whatsappUrl,
-      whatsappText,
-    });
-    clearCart();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+      setOrderPlaced({
+        orderId: verified.orderId,
+        total: verified.total,
+        crates: verified.crates,
+        method: verified.method,
+        isAdvance: verified.isAdvance,
+        customerName: verified.customerName,
+        phone: verified.phone,
+        address: verified.address,
+        whatsappUrl: verified.whatsappUrl,
+        whatsappText: verified.whatsappText,
+      });
+      clearCart();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch {
+      setSubmitError("Network error while verifying order. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (!isHydrated) {
@@ -666,11 +652,20 @@ export default function CheckoutPage() {
               </div>
             </div>
 
+            {submitError && (
+              <p className="mt-4 text-[13.5px] font-semibold text-red-700 text-center">
+                {submitError}
+              </p>
+            )}
+
             <button
               type="submit"
-              className="mt-6 w-full h-[56px] rounded-full bg-[#1d4935] hover:bg-[#f28a32] text-[#fffaf0] font-extrabold text-[17px] uppercase tracking-wider shadow-md transition-colors cursor-pointer"
+              disabled={isSubmitting}
+              className="mt-6 w-full h-[56px] rounded-full bg-[#1d4935] hover:bg-[#f28a32] disabled:opacity-70 text-[#fffaf0] font-extrabold text-[17px] uppercase tracking-wider shadow-md transition-colors cursor-pointer"
             >
-              Place Order &mdash; {formatPKR(finalTotal)}
+              {isSubmitting
+                ? "Verifying Order..."
+                : `Place Order — ${formatPKR(finalTotal)}`}
             </button>
 
             <p className="mt-3 flex items-center justify-center gap-1.5 font-urbanist text-[12.5px] text-[#58614E]">
