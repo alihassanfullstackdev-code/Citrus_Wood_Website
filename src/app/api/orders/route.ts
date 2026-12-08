@@ -8,7 +8,7 @@ const ALLOWED_COUPONS: Record<string, number> = {
 };
 
 const PAYMENT_METHODS = {
-  bank: { label: "Bank Transfer (Askari / Meezan)", isAdvance: true },
+  bank: { label: "UBL Bank Transfer (Ali Gohar)", isAdvance: true },
   easypaisa: { label: "Easypaisa", isAdvance: true },
   jazzcash: { label: "JazzCash", isAdvance: true },
   sadapay: { label: "SadaPay", isAdvance: true },

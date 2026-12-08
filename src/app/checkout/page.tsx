@@ -38,14 +38,14 @@ const PAYMENT_OPTIONS: {
 }[] = [
   {
     id: "bank",
-    label: "Bank Transfer (Askari / Meezan)",
+    label: "UBL Bank Transfer",
     badge: "Instant Confirm",
     isAdvance: true,
-    bankLabel: "Askari Bank",
-    accountTitle: "Citrus Wood Orchards",
-    accountNumber: "00780390000088",
+    bankLabel: "UBL (United Bank Limited)",
+    accountTitle: "Ali Gohar",
+    accountNumber: "0293417654845",
     instructions:
-      "Transfer the total to the account below and share your payment screenshot on WhatsApp (0304 6113923) for priority same-day Sargodha dispatch.",
+      "Transfer the total to our UBL account below and share your payment screenshot on WhatsApp (0304 6113923) for priority same-day Sargodha dispatch.",
   },
   {
     id: "easypaisa",

@@ -24,12 +24,16 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
 
   const [activeSlide, setActiveSlide] = useState(0);
   const [isGalleryPaused, setIsGalleryPaused] = useState(false);
-  const [selectedCrates, setSelectedCrates] = useState<1 | 2>(1);
+  const [tierMode, setTierMode] = useState<"single" | "double" | "bulk">("single");
+  const [bulkCrates, setBulkCrates] = useState(3);
   const [justAdded, setJustAdded] = useState(false);
 
+  const selectedCrates =
+    tierMode === "single" ? 1 : tierMode === "double" ? 2 : bulkCrates;
   const pricing = calculateCratePricing(selectedCrates);
   const singlePricing = calculateCratePricing(1);
   const doublePricing = calculateCratePricing(2);
+  const bulkPricing = calculateCratePricing(bulkCrates);
 
   useEffect(() => {
     if (isGalleryPaused) return;
@@ -241,7 +245,7 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
               </div>
             </div>
 
-            {/* 1 Crate (Rs 4,200) vs 2 Crates Deal (Rs 8,000) — 6/6 side-by-side even on mobile */}
+            {/* 1 Crate (Rs 4,200) | 2 Crates (Rs 8,000) | 2+ Crates Bulk (Rs 4,000/crate) */}
             <div className="mt-5 rounded-[14px] bg-[#f0ecdf] p-4 sm:p-5 border border-[#d6d2c2]">
               <p className="text-[14px] font-bold text-[#183b2b] mb-3">
                 Choose Your 10kg Crate Deal
@@ -251,9 +255,9 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
                 {/* 1 Crate = Rs 4,200 */}
                 <button
                   type="button"
-                  onClick={() => setSelectedCrates(1)}
+                  onClick={() => setTierMode("single")}
                   className={`text-left rounded-[12px] p-3.5 sm:p-4 flex flex-col justify-between transition-all cursor-pointer ${
-                    selectedCrates === 1
+                    tierMode === "single"
                       ? "bg-[#fffaf0] border-2 border-[#f28a32] shadow-sm"
                       : "bg-[#fffaf0]/80 border border-[#d6d2c2] hover:border-[#f28a32]/60"
                   }`}
@@ -279,9 +283,9 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
                 {/* 2 Crates = Rs 8,000 (Save Rs 400!) */}
                 <button
                   type="button"
-                  onClick={() => setSelectedCrates(2)}
+                  onClick={() => setTierMode("double")}
                   className={`text-left rounded-[12px] p-3.5 sm:p-4 flex flex-col justify-between transition-all cursor-pointer ${
-                    selectedCrates === 2
+                    tierMode === "double"
                       ? "bg-[#eef5e4] border-2 border-[#1d4935] shadow-sm"
                       : "bg-[#eef5e4]/80 border border-[#a5c589] hover:border-[#1d4935]"
                   }`}
@@ -308,10 +312,74 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
                     </span>
                   </div>
                 </button>
+
+                {/* 2+ Crates Bulk Option — Rs 4,000 per crate for ANY quantity > 2 */}
+                <div
+                  onClick={() => setTierMode("bulk")}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") setTierMode("bulk");
+                  }}
+                  className={`col-span-2 rounded-[12px] p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all cursor-pointer ${
+                    tierMode === "bulk"
+                      ? "bg-[#eef5e4] border-2 border-[#1d4935] shadow-sm"
+                      : "bg-[#fffaf0]/90 border border-[#d6d2c2] hover:border-[#1d4935]/70"
+                  }`}
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="text-[14px] sm:text-[16px] font-bold text-[#1d4935]">
+                        More Than 2 Crates (3+ Crates Bulk Deal)
+                      </p>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#c8dc83] text-[#183b2b] text-[10px] sm:text-[11px] font-extrabold uppercase">
+                        Rs 4,000 / Crate
+                      </span>
+                    </div>
+                    <p className="text-[12px] sm:text-[13px] text-[#556b4d] mt-1">
+                      2 se zyada jitne bhi 10kg crates lein, har crate sirf{" "}
+                      <strong>Rs 4,000</strong> ki paregi! ({bulkCrates} Crates ={" "}
+                      <strong>{formatPKR(bulkPricing.total)}</strong> &middot; Save{" "}
+                      <strong>{formatPKR(bulkPricing.bundleSavings)}</strong>)
+                    </p>
+                  </div>
+
+                  {/* Bulk Quantity Stepper */}
+                  <div
+                    className="inline-flex items-center self-start sm:self-center h-[42px] rounded-full bg-white border border-[#1d4935]/35 overflow-hidden shrink-0"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTierMode("bulk");
+                        setBulkCrates((c) => Math.max(3, c - 1));
+                      }}
+                      aria-label="Decrease bulk crates"
+                      className="w-10 h-full font-bold text-[18px] text-[#183b2b] hover:bg-[#f0ecdf] cursor-pointer"
+                    >
+                      &minus;
+                    </button>
+                    <span className="min-w-[68px] px-2 text-center font-bold text-[14px] text-[#183b2b]">
+                      {bulkCrates} Crates
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTierMode("bulk");
+                        setBulkCrates((c) => Math.min(100, c + 1));
+                      }}
+                      aria-label="Increase bulk crates"
+                      className="w-10 h-full font-bold text-[18px] text-[#183b2b] hover:bg-[#f0ecdf] cursor-pointer"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
               </div>
 
               <p className="mt-3 text-[13px] font-semibold text-[#183b2b]/85 leading-snug">
-                Same price for Bank Transfer, JazzCash, Easypaisa, SadaPay &amp; Cash on Delivery. Free delivery across Pakistan!
+                Same price for UBL Bank Transfer, JazzCash, Easypaisa, SadaPay &amp; Cash on Delivery. Free delivery across Pakistan!
               </p>
             </div>
 
@@ -333,7 +401,8 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
               ) : (
                 <>
                   <ShoppingCart className="w-5 h-5" />
-                  ADD {selectedCrates === 1 ? "1 CRATE (10 KG)" : "2 CRATES (20 KG)"} &mdash;{" "}
+                  ADD {selectedCrates}{" "}
+                  {selectedCrates === 1 ? "CRATE" : "CRATES"} ({selectedCrates * 10} KG) &mdash;{" "}
                   {formatPKR(pricing.total)}
                 </>
               )}

@@ -177,6 +177,6 @@ export const CONTACT_INFO = {
   whatsappNumber: "923046113923",
   whatsappHref:
     "https://wa.me/923046113923?text=Assalam%20o%20Alaikum%20Citrus%20Wood!%20I%20want%20to%20order%20your%2010kg%20Kinnow%20Crate.",
-  email: "orders@citruswood.pk",
+  email: "Citruswoodorganicfarms@gmail.com",
   location: "Bhalwal & Sargodha Orchards, Punjab, Pakistan",
 };
