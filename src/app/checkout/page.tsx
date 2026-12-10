@@ -14,7 +14,7 @@ import {
 import { useCart } from "@/context/CartContext";
 import { CONTACT_INFO, PRODUCT, calculateCratePricing, formatPKR } from "@/data/product";
 
-type PaymentMethodId = "bank" | "easypaisa" | "jazzcash" | "sadapay" | "cod";
+type PaymentMethodId = "bank" | "easypaisa" | "jazzcash" | "cod";
 
 const PAKISTAN_PROVINCES = [
   "Punjab",
@@ -53,10 +53,10 @@ const PAYMENT_OPTIONS: {
     badge: "Mobile Wallet",
     isAdvance: true,
     bankLabel: "Easypaisa Mobile Account",
-    accountTitle: "Citrus Wood PK",
-    accountNumber: "03046113923",
+    accountTitle: "Ali Gohar",
+    accountNumber: "+92 318 6086765",
     instructions:
-      "Send the total via Easypaisa to 0304 6113923 and upload your transaction screenshot below.",
+      "Send the total via Easypaisa to Ali Gohar (+92 318 6086765) and upload your transaction screenshot below.",
   },
   {
     id: "jazzcash",
@@ -64,21 +64,10 @@ const PAYMENT_OPTIONS: {
     badge: "Mobile Wallet",
     isAdvance: true,
     bankLabel: "JazzCash Mobile Account",
-    accountTitle: "Citrus Wood PK",
-    accountNumber: "03046113923",
+    accountTitle: "Ali Gohar",
+    accountNumber: "+92 318 6086765",
     instructions:
-      "Send the total via JazzCash to 0304 6113923 and upload your transaction screenshot below.",
-  },
-  {
-    id: "sadapay",
-    label: "SadaPay",
-    badge: "Mobile Wallet",
-    isAdvance: true,
-    bankLabel: "SadaPay",
-    accountTitle: "Citrus Wood PK",
-    accountNumber: "03046113923",
-    instructions:
-      "Send the total via SadaPay to 0304 6113923 and upload your transfer receipt below.",
+      "Send the total via JazzCash to Ali Gohar (+92 318 6086765) and upload your transaction screenshot below.",
   },
   {
     id: "cod",

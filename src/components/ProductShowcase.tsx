@@ -379,7 +379,7 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
               </div>
 
               <p className="mt-3 text-[13px] font-semibold text-[#183b2b]/85 leading-snug">
-                Same price for UBL Bank Transfer, JazzCash, Easypaisa, SadaPay &amp; Cash on Delivery. Free delivery across Pakistan!
+                Same price for UBL Bank Transfer, JazzCash, Easypaisa &amp; Cash on Delivery. Free delivery across Pakistan!
               </p>
             </div>
 

@@ -9,9 +9,8 @@ const ALLOWED_COUPONS: Record<string, number> = {
 
 const PAYMENT_METHODS = {
   bank: { label: "UBL Bank Transfer (Ali Gohar)", isAdvance: true },
-  easypaisa: { label: "Easypaisa", isAdvance: true },
-  jazzcash: { label: "JazzCash", isAdvance: true },
-  sadapay: { label: "SadaPay", isAdvance: true },
+  easypaisa: { label: "Easypaisa (Ali Gohar)", isAdvance: true },
+  jazzcash: { label: "JazzCash (Ali Gohar)", isAdvance: true },
   cod: { label: "Cash on Delivery (COD)", isAdvance: false },
 } as const;
 
