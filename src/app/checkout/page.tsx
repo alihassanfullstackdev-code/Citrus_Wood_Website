@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { CONTACT_INFO, PRODUCT, calculateCratePricing, formatPKR } from "@/data/product";
+import { trackMetaEvent } from "@/lib/metaPixel";
 
 type PaymentMethodId = "bank" | "easypaisa" | "jazzcash" | "cod";
 
@@ -121,6 +122,21 @@ export default function CheckoutPage() {
   const couponDiscount = Math.round((baseTotal * couponDiscountPercent) / 100);
   const finalTotal = baseTotal - couponDiscount;
 
+  // Track InitiateCheckout once when checkout page loads
+  const checkoutTrackedRef = useRef(false);
+  useEffect(() => {
+    if (!isHydrated || checkoutTrackedRef.current) return;
+    checkoutTrackedRef.current = true;
+    trackMetaEvent("InitiateCheckout", {
+      content_name: PRODUCT.name,
+      content_ids: ["CW-KINNOW-10KG"],
+      content_type: "product",
+      value: finalTotal,
+      currency: "PKR",
+      num_items: activeCrates,
+    });
+  }, [isHydrated, finalTotal, activeCrates]);
+
   const handleCopy = (label: string, value: string) => {
     navigator.clipboard?.writeText(value);
     setCopiedField(label);
@@ -155,6 +171,15 @@ export default function CheckoutPage() {
       }
 
       const verified = data.order;
+      trackMetaEvent("Purchase", {
+        content_name: PRODUCT.name,
+        content_ids: ["CW-KINNOW-10KG"],
+        content_type: "product",
+        value: verified.total,
+        currency: "PKR",
+        num_items: verified.crates,
+        order_id: verified.orderId,
+      });
       window.open(verified.whatsappUrl, "_blank", "noopener,noreferrer");
 
       setOrderPlaced({

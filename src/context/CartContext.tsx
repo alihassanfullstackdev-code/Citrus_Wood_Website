@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { calculateCratePricing, PRODUCT } from "@/data/product";
+import { trackMetaEvent } from "@/lib/metaPixel";
 
 export interface CartState {
   crates: number;
@@ -75,12 +76,30 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const addCrates = (count: number) => {
     const qty = Math.max(1, Math.floor(count));
     setState((prev) => ({ ...prev, crates: prev.crates + qty }));
+    const p = calculateCratePricing(qty);
+    trackMetaEvent("AddToCart", {
+      content_name: PRODUCT.name,
+      content_ids: ["CW-KINNOW-10KG"],
+      content_type: "product",
+      value: p.total,
+      currency: "PKR",
+      num_items: qty,
+    });
   };
 
   const addCrateFast = (count = 1) => {
     const qty = Math.max(1, Math.floor(count));
     setState((prev) => ({ ...prev, crates: prev.crates + qty }));
     setDrawerOpen(true);
+    const p = calculateCratePricing(qty);
+    trackMetaEvent("AddToCart", {
+      content_name: PRODUCT.name,
+      content_ids: ["CW-KINNOW-10KG"],
+      content_type: "product",
+      value: p.total,
+      currency: "PKR",
+      num_items: qty,
+    });
   };
 
   const setCrates = (count: number) => {

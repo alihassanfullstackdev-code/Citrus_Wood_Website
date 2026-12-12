@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
 import CartDrawer from "@/components/CartDrawer";
+import MetaPixel from "@/components/MetaPixel";
 import { CONTACT_INFO, PRODUCT, SOCIAL_LINKS } from "@/data/product";
 
 const SITE_URL = "https://www.citruswoodofficial.com";
@@ -157,6 +158,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col bg-[#f8f3e8] text-[#183b2b] antialiased">
+        <MetaPixel />
         <CartProvider>
           <Header />
           <main className="flex-1">{children}</main>
