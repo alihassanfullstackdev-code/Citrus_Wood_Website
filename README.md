@@ -25,10 +25,10 @@ The route prepares a message. It does not charge a card, verify a bank transfer,
 
 ## Local setup
 
-Use Node.js 22 and npm from the repository root.
+Use Node.js 22 and npm from the repository root. The [manifest](package.json) and [lockfile](package-lock.json) currently pin different releases of Next.js, React, and React DOM. Use `npm install` for local setup and review the resulting lockfile changes before committing them.
 
 ```bash
-npm ci
+npm install
 npm run dev
 ```
 
