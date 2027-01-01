@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Check,
   CheckCircle2,
@@ -24,6 +24,8 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
 
   const [activeSlide, setActiveSlide] = useState(0);
   const [isGalleryPaused, setIsGalleryPaused] = useState(false);
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const [isGalleryVisible, setIsGalleryVisible] = useState(false);
   const [tierMode, setTierMode] = useState<"single" | "double" | "bulk">("single");
   const [bulkCrates, setBulkCrates] = useState(3);
   const [justAdded, setJustAdded] = useState(false);
@@ -36,12 +38,26 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
   const bulkPricing = calculateCratePricing(bulkCrates);
 
   useEffect(() => {
-    if (isGalleryPaused) return;
+    const gallery = galleryRef.current;
+    if (!gallery) return;
+    if (!("IntersectionObserver" in window)) {
+      setIsGalleryVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsGalleryVisible(entry.isIntersecting);
+    }, { threshold: 0.1 });
+    observer.observe(gallery);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (isGalleryPaused || !isGalleryVisible) return;
     const interval = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % PRODUCT.images.length);
     }, 4000);
     return () => clearInterval(interval);
-  }, [isGalleryPaused]);
+  }, [isGalleryPaused, isGalleryVisible]);
 
   const handlePrev = () => {
     setActiveSlide((prev) => (prev === 0 ? PRODUCT.images.length - 1 : prev - 1));
@@ -66,6 +82,7 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-[44px] items-start">
           {/* Left Column: Auto-Sliding Gallery + Thumbnails */}
           <div
+            ref={galleryRef}
             className="lg:col-span-5 flex flex-col gap-3.5"
             onMouseEnter={() => setIsGalleryPaused(true)}
             onMouseLeave={() => setIsGalleryPaused(false)}
@@ -73,6 +90,8 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
             <div className="relative w-full aspect-[4/4.2] sm:aspect-[4/3.8] lg:h-[540px] lg:aspect-auto rounded-[18px] overflow-hidden bg-[#ebe6da] shadow-md border border-[#d6d2c2]">
               <img
                 src={PRODUCT.images[activeSlide].src}
+                loading={showDescription ? "eager" : "lazy"}
+                decoding="async"
                 alt={PRODUCT.images[activeSlide].alt}
                 className="w-full h-full object-cover transition-all duration-500"
               />
@@ -132,6 +151,8 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
                 >
                   <img
                     src={img.src}
+                    loading="lazy"
+                    decoding="async"
                     alt={img.alt}
                     className="w-full h-full object-cover"
                   />
@@ -230,6 +251,8 @@ export default function ProductShowcase({ showDescription = false }: ProductShow
               <div className="w-20 h-16 rounded-[10px] overflow-hidden bg-[#ebe6da] shrink-0 border border-[#d6d2c2]">
                 <img
                   src="/images/product-box-1.jpg"
+                  loading="lazy"
+                  decoding="async"
                   alt="Citrus Wood 10kg Green Box"
                   className="w-full h-full object-cover"
                 />

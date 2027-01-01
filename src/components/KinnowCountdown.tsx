@@ -46,6 +46,8 @@ export default function KinnowCountdown() {
             <div className="lg:col-span-5 h-[220px] sm:h-[280px] lg:h-[340px] relative overflow-hidden">
               <img
                 src="/images/product-box-3.jpg"
+                loading="lazy"
+                decoding="async"
                 alt="Fresh Sargodha Kinnow Harvest Batch"
                 className="w-full h-full object-cover"
               />
