@@ -85,7 +85,9 @@ export default function DiagonalComparison() {
         <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-[18px] overflow-hidden select-none shadow-xl border border-[#d6d2c2] bg-[#183b2b]">
           {/* Right / Base Layer: LOCAL PETI (unpolished raw harvest contrast) */}
           <img
-            src="/images/compare-local.jpg"
+            src="/images/step-1-orchard.jpg"
+            loading="lazy"
+            decoding="async"
             alt="Unwashed raw local mandi oranges"
             className="absolute inset-0 w-full h-full object-cover sepia-[0.38] saturate-[0.65] brightness-[0.82] contrast-[0.95]"
             draggable={false}
@@ -100,7 +102,9 @@ export default function DiagonalComparison() {
             }}
           >
             <img
-              src="/images/compare-citruswood.jpg"
+              src="/images/product-box-2.jpg"
+              loading="lazy"
+              decoding="async"
               alt="Citrus Wood polished 10kg Sargodha Kinnow Crate"
               className="w-full h-full object-cover"
               draggable={false}

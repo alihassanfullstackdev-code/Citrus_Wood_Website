@@ -27,6 +27,7 @@ export default function HomePage() {
       <section className="relative w-full min-h-[580px] lg:min-h-[680px] flex items-center overflow-hidden bg-[#183b2b]">
         <img
           src="/images/hero-bg.jpg"
+          fetchPriority="high"
           alt="Citrus Wood Signature 10kg Sargodha Kinnow Crates"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
@@ -172,6 +173,8 @@ export default function HomePage() {
                   <div className="-mt-6 w-full max-w-[230px] aspect-[3/4] rounded-[12px] overflow-hidden shadow-lg bg-[#183b2b]">
                     <img
                       src={item.image}
+                      loading="lazy"
+                      decoding="async"
                       alt={`Step ${item.step}: ${item.title}`}
                       className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                     />
@@ -325,7 +328,9 @@ export default function HomePage() {
             {/* Left Large Vertical Card */}
             <div className="lg:col-span-6 relative min-h-[420px] lg:min-h-[560px] rounded-[20px] overflow-hidden shadow-lg group">
               <img
-                src="/images/bento-crates.jpg"
+                src="/images/hero-bg.jpg"
+                loading="lazy"
+                decoding="async"
                 alt="Signature 10kg Kinnow Crate"
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
@@ -360,7 +365,9 @@ export default function HomePage() {
                 className="relative min-h-[250px] lg:min-h-[268px] rounded-[20px] overflow-hidden shadow-lg group block"
               >
                 <img
-                  src="/images/bento-export.jpg"
+                  src="/images/step-1-orchard.jpg"
+                  loading="lazy"
+                  decoding="async"
                   alt="Export-Grade Sargodha Kinnow"
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
@@ -382,7 +389,9 @@ export default function HomePage() {
                 className="relative min-h-[250px] lg:min-h-[268px] rounded-[20px] overflow-hidden shadow-lg group block"
               >
                 <img
-                  src="/images/bento-gifting.jpg"
+                  src="/images/product-box-3.jpg"
+                  loading="lazy"
+                  decoding="async"
                   alt="Kinnow Gift Crates Collection"
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
@@ -409,6 +418,8 @@ export default function HomePage() {
           <div className="relative min-h-[520px] lg:min-h-[590px] flex items-center">
             <img
               src="/images/bottom-cta.jpg"
+              loading="lazy"
+              decoding="async"
               alt="Fresh From Citrus Wood Farms Straight To Your Door"
               className="absolute inset-0 w-full h-full object-cover object-left"
             />

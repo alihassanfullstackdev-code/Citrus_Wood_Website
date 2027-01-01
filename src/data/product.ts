@@ -118,7 +118,7 @@ export const PROCESS_STEPS = [
     step: 8,
     title: "Doorstep Delivery",
     story: "Delivered orchard-fresh to homes & offices across Pakistan.",
-    image: "/images/step-8-delivery.jpg",
+    image: "/images/product-box-3.jpg",
   },
 ];
 
